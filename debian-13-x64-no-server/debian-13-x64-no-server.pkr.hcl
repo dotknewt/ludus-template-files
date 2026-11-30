@@ -84,7 +84,7 @@ variable "ludus_nat_interface" {
 ####
 
 locals {
-  template_description = "Debian 13.5 template built ${legacy_isotime("2006-01-02 03:04:05")} username:password => debian:debian"
+  template_description = "Debian 13 template built ${legacy_isotime("2006-01-02 03:04:05")} username:password => debian:debian"
 }
 
 source "proxmox-iso" "debian13" {
