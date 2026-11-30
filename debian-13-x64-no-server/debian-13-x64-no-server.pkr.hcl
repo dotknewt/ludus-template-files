@@ -1,17 +1,19 @@
-variable "iso_checksum" {
-  type    = string
-  default = "sha512:825d85a068532854f81c2d99a1890d8dfa969beeafd2ace976d86fb22ca5a3b0e4012f8b681682e668db3b883bd5f4e3dcdbdb2685f945a27aef0230558eaadb"
+data "http" "debian_checksums" {
+  url = "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/SHA512SUMS"
+}
+
+locals {
+  # Capture the checksum and filename for the AMD64 netinst ISO (excludes the debian-edu and debian-mac variants).
+  debian_iso = regex(
+    "(?m)^([0-9a-fA-F]{128})[ \\t]+\\*?(debian-[0-9.]+-amd64-netinst\\.iso)\\r?$",
+    data.http.debian_checksums.body
+  )
 }
 
 # The operating system. Can be wxp, w2k, w2k3, w2k8, wvista, win7, win8, win10, l24 (Linux 2.4), l26 (Linux 2.6+), solaris or other. Defaults to other.
 variable "os" {
   type    = string
   default = "l26"
-}
-
-variable "iso_url" {
-  type    = string
-  default = "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/debian-13.8.0-amd64-netinst.iso"
 }
 
 variable "vm_cpu_cores" {
@@ -99,8 +101,8 @@ source "proxmox-iso" "debian13" {
 
   boot_iso {
     type              = "ide"
-    iso_checksum      = "${var.iso_checksum}"
-    iso_url           = "${var.iso_url}"
+    iso_checksum      = "sha512:${local.debian_iso[0]}"
+    iso_url           = "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/${local.debian_iso[1]}"
     iso_storage_pool  = "${var.iso_storage_pool}"
     iso_download_pve  = true
     unmount           = true
