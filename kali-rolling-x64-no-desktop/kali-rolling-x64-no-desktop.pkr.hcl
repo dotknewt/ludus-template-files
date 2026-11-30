@@ -1,17 +1,19 @@
-variable "iso_checksum" {
-  type    = string
-  default = "sha256:db9cbed33edb45727d16911813c2434fcd1419585007884153be22a03b30ec2f"
+data "http" "kali_checksums" {
+  url = "https://cdimage.kali.org/current/SHA256SUMS"
+}
+
+locals {
+  # Capture the checksum and filename for the AMD64 installer ISO (excludes the everything, netinst, purple and live variants).
+  kali_iso = regex(
+    "(?m)^([0-9a-fA-F]{64})[ \\t]+\\*?(kali-linux-[0-9]+\\.[0-9]+[a-z]?-installer-amd64\\.iso)\\r?$",
+    data.http.kali_checksums.body
+  )
 }
 
 # The operating system. Can be wxp, w2k, w2k3, w2k8, wvista, win7, win8, win10, l24 (Linux 2.4), l26 (Linux 2.6+), solaris or other. Defaults to other.
 variable "os" {
   type    = string
   default = "l26"
-}
-
-variable "iso_url" {
-  type    = string
-  default = "https://cdimage.kali.org/current/kali-linux-2026.3-installer-amd64.iso"
 }
 
 variable "vm_cpu_cores" {
@@ -82,7 +84,7 @@ variable "ludus_nat_interface" {
 ####
 
 locals {
-  template_description = "Kali Linux 2026.3 template built ${legacy_isotime("2006-01-02 03:04:05")} username:password => kali:kali"
+  template_description = "Kali Linux template built ${legacy_isotime("2006-01-02 03:04:05")} username:password => kali:kali"
 }
 
 source "proxmox-iso" "kali" {
@@ -120,8 +122,8 @@ source "proxmox-iso" "kali" {
   }
   pool                     = "${var.proxmox_pool}"
   insecure_skip_tls_verify = "${var.proxmox_skip_tls_verify}"
-  iso_checksum             = "${var.iso_checksum}"
-  iso_url                  = "${var.iso_url}"
+  iso_checksum             = "sha256:${local.kali_iso[0]}"
+  iso_url                  = "https://cdimage.kali.org/current/${local.kali_iso[1]}"
   iso_storage_pool         = "${var.iso_storage_pool}"
   memory                   = "${var.vm_memory}"
   network_adapters {
