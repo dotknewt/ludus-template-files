@@ -82,7 +82,7 @@ variable "ludus_nat_interface" {
 ####
 
 locals {
-  template_description = "Kali Linux 2026.2 template built ${legacy_isotime("2006-01-02 03:04:05")} username:password => kali:kali"
+  template_description = "Kali Linux 2026.3 template built ${legacy_isotime("2006-01-02 03:04:05")} username:password => kali:kali"
 }
 
 source "proxmox-iso" "kali" {
