@@ -18,7 +18,7 @@ and build instructions are in the ludus-templates README.
 
 Ludus registers every directory directly under a source's `templates/` as a
 template. Keep only template directories at the root of this repository, next
-to `README.md` and `LICENSE`.
+to `README.md`, `LICENSE` and `AGENTS.md`.
 
 ## Changing a template
 
