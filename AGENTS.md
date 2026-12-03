@@ -19,7 +19,12 @@ and this file. Ludus registers every root directory as a template.
    `git status --short` in `templates/` is empty.
 3. **Push this repository.** A source can only pin a commit that is on
    GitHub. Pushing needs the operator's authorization; if it is missing,
-   stop here and report the unpushed commit.
+   stop here and report the unpushed commit. The submodule remote is an
+   HTTPS URL, so a push fails with "could not read Username" until the push
+   URL is set once per working copy:
+   `git remote set-url --push origin git@github.com:dotknewt/ludus-template-files.git`.
+   Done when `git status -sb` shows `main` level with `origin/main`; only
+   then continue.
 4. **Bump the pointer in both sources.** In the `ludus-templates` checkout
    and in the `awesome-ludus` checkout:
 
