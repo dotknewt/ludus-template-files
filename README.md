@@ -17,9 +17,8 @@ has the register and build commands and the template table.
 
 ## Template guides
 
-A template that needs more than a plain build has a `README.md` in its own
-directory with everything required to build and use it. Read it before
-building that template:
+These templates have a `README.md` in their own directory with requirements
+or steps beyond a plain build. Read it before building that template:
 
 - [no-commando-vm](no-commando-vm/README.md)
 - [no-flare-vm](no-flare-vm/README.md)

@@ -15,13 +15,14 @@ to `README.md`, `DEVELOPER.md`, `LICENSE` and `AGENTS.md`.
    submodule pointer:
 
    ```sh
-   git submodule update --remote templates
+   git submodule update --init --remote templates
    git add templates
    git commit -m "Update templates"
    ```
 
-3. When a template is added, renamed or removed, update the template table in
-   the ludus-templates README in that pointer commit.
+3. When a template is added, renamed or removed, or gains or loses a README,
+   update the template table in the ludus-templates README in that pointer
+   commit.
 
 ## Template documentation
 
