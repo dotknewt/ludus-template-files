@@ -6,8 +6,8 @@ Two Ludus sources mount this repository as their `templates/` submodule:
 (blueprints). There is no separate checkout: work in the `templates/`
 directory of the `ludus-templates` checkout, which is this repository.
 
-Keep only template directories at the root, next to `README.md`, `LICENSE`
-and this file. Ludus registers every root directory as a template.
+Keep only template directories at the root, next to `README.md`, `DEVELOPER.md`,
+`LICENSE` and this file. Ludus registers every root directory as a template.
 
 ## Change a template
 

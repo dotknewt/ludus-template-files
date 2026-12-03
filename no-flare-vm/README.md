@@ -1,14 +1,23 @@
 # Flare VM template
 
-To use this template you must have the [`badsectorlabs.ludus_flarevm`](https://github.com/badsectorlabs/ludus_flarevm) role added by the Ludus user that builds the template.
+Template name (`vm_name`): `no-flare-vm-template`
 
-```bash
+## Required before building
+
+The build runs the
+[`badsectorlabs.ludus_flarevm`](https://github.com/badsectorlabs/ludus_flarevm)
+role. Add it as the Ludus user that builds the template, or the build fails:
+
+```sh
 ludus ansible role add badsectorlabs.ludus_flarevm
-git clone https://gitlab.com/badsectorlabs/ludus.git
-cd ludus/templates
-ludus templates add -d no-flare-vm
-ludus templates build
-# Wait for the template to successfully build
-# You can watch the logs with `ludus template logs -f`
-# Or check the status with `ludus template status` and `ludus templates list`
 ```
+
+## Install and build
+
+```sh
+ludus source add https://github.com/dotknewt/ludus-templates --templates no-flare-vm-template
+ludus templates build -n no-flare-vm-template
+```
+
+Watch the build with `ludus templates logs -f` and check the result with
+`ludus templates list`.
