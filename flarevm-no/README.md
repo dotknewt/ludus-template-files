@@ -1,4 +1,4 @@
-# Flare VM template
+# FlareVM Norwegian template
 
 Template name (`vm_name`): `no-flare-vm-template`
 
