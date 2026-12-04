@@ -1,3 +1,3 @@
 - hosts: all
   roles:
-    - badsectorlabs.ludus_flarevm
+    - dotknewt.ludus_flarevm
