@@ -1,6 +1,6 @@
 # FlareVM Norwegian template
 
-Template name (`vm_name`): `no-flare-vm-template`
+Template name (`vm_name`): `flarevm-no-template`
 
 ## Required before building
 
@@ -26,8 +26,8 @@ Add `-f` to replace an installed copy.
 ## Install and build
 
 ```sh
-ludus source add https://github.com/dotknewt/ludus-templates --templates no-flare-vm-template
-ludus templates build -n no-flare-vm-template
+ludus source add https://github.com/dotknewt/ludus-templates --templates flarevm-no-template
+ludus templates build -n flarevm-no-template
 ```
 
 Watch the build with `ludus templates logs -f` and check the result with

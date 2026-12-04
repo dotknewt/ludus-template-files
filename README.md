@@ -20,8 +20,8 @@ has the register and build commands and the template table.
 These templates have a `README.md` in their own directory with requirements
 or steps beyond a plain build. Read it before building that template:
 
+- [flarevm-no](flarevm-no/README.md)
 - [no-commando-vm](no-commando-vm/README.md)
-- [no-flare-vm](no-flare-vm/README.md)
 - [windows-11-24h2-x64-no-enterprise-tpm](windows-11-24h2-x64-no-enterprise-tpm/README.md)
 - [windows-server-2025-x64-no-standard](windows-server-2025-x64-no-standard/README.md)
 - [windows-server-2025-x64-no-standard-tpm](windows-server-2025-x64-no-standard-tpm/README.md)
